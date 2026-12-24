@@ -1,0 +1,28 @@
+{
+  "name": "simlink-mcp",
+  "version": "0.1.0",
+  "description": "Unofficial read-only MCP server for Simlink v2 flight simulation",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.16"
+  },
+  "files": [
+    "src/",
+    "NOTICE.md"
+  ],
+  "bin": {
+    "simlink-mcp": "src/stdio.js"
+  },
+  "exports": "./src/core.js",
+  "scripts": {
+    "check": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "ws": "8.23.4"
+  },
+  "devDependencies": {
+    "socket.io": "4.8.3"
+  }
+}
