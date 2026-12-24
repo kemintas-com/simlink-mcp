@@ -5,9 +5,9 @@ Simlink MCP is an unofficial, read-only [Model Context Protocol](https://modelco
 Simlink MCPは非公式・読取専用のMCPサーバーです。要求時だけシミュレーターを動かしているPCのSimlink v2 Consumerに接続し、MSFSやBeyondATCが提供する対応データを取得します。接続を閉じ、結果を標準入出力（stdio）でMCPクライアントに返します。既定は`localhost:5917`で、起動時にPCのIPアドレスを指定できます。
 
 > [!IMPORTANT]
-> **Source preview only. The formal release is on hold.** Whether live connections require separate approval from Navigraph remains unconfirmed. If you are unsure whether you have permission, **run only the synthetic tests**.
+> Whether live connections require separate approval from Navigraph remains unconfirmed. If you are unsure whether you have permission, **run only the synthetic tests**.
 >
-> **ソースのみ先行公開し、正式リリースは保留しています。** 実接続にNavigraphの個別承認が必要かは未確認です。利用許可が不明な場合は**合成テストのみ**を実行してください。
+> 実接続にNavigraphの個別承認が必要かは未確認です。利用許可が不明な場合は**合成テストのみ**を実行してください。
 
 ## Before connecting / 接続前に
 
@@ -21,27 +21,37 @@ Simlink MCPはSimBrief API、Navigraphのクラウドサービス、Charts、航
 
 ## Synthetic tests / 合成テスト
 
-Use Node.js 22.16 or later and npm. From the source directory, install locked dependencies and run the tests below. Tests start a temporary Socket.IO server on localhost. They never contact your simulator.
+Download the [v0.1.0 source](https://github.com/kemintas-com/simlink-mcp/archive/refs/tags/v0.1.0.zip) and extract it. With Node.js 22.16 or later and npm, run these commands in the source directory. The tests use a temporary Socket.IO server on localhost and never contact your simulator.
 
-Node.js 22.16以上とnpmを使用します。ソースのディレクトリで以下を実行して依存を固定版で導入し、合成テストを行います。テストはlocalhostの一時Socket.IOサーバーだけを使用し、実機には接続しません。
+[v0.1.0のソース](https://github.com/kemintas-com/simlink-mcp/archive/refs/tags/v0.1.0.zip)を展開し、Node.js 22.16以上とnpmで以下を実行します。テストはlocalhostの一時Socket.IOサーバーだけを使用し、実機には接続しません。
 
 ```sh
 npm ci --ignore-scripts
 npm run check
 ```
 
+## Installation / インストール
+
+Download `simlink-mcp-0.1.0.tgz` from the [GitHub release](https://github.com/kemintas-com/simlink-mcp/releases/tag/v0.1.0) into an empty directory. Check its SHA-256 against the release notes, then run the following command there with Node.js 22.16 or later and npm. npm installs the runtime dependencies separately. Tests are in the source archive.
+
+[GitHubリリース](https://github.com/kemintas-com/simlink-mcp/releases/tag/v0.1.0)から空のディレクトリに`simlink-mcp-0.1.0.tgz`をダウンロードします。リリースノートのSHA-256と照合し、そのディレクトリでNode.js 22.16以上とnpmを使って以下を実行します。実行時の依存パッケージはnpmが別途取得します。テストはソースに含まれます。
+
+```sh
+npm install --ignore-scripts ./simlink-mcp-0.1.0.tgz
+```
+
 ## MCP setup / MCP設定
 
-Configure your MCP client to run Node with the absolute path to `src/stdio.js`. Replace the example path with yours.
+Configure your MCP client to run Node with the absolute path to the installed `node_modules/simlink-mcp/src/stdio.js`. If running from source after `npm ci`, use `src/stdio.js` in the source directory instead.
 
-設定例のパスを`src/stdio.js`の絶対パスに置き換え、MCPクライアントからNodeを起動してください。
+MCPクライアントからNodeを起動する設定例です。パスはインストール先の`node_modules/simlink-mcp/src/stdio.js`の絶対パスに置き換えてください。ソースから`npm ci`後に起動する場合は、ソース内の`src/stdio.js`を指定します。
 
 ```json
 {
   "mcpServers": {
     "simlink": {
       "command": "node",
-      "args": ["/path/to/simlink-mcp/src/stdio.js", "--host", "localhost", "--port", "5917"]
+      "args": ["/path/to/node_modules/simlink-mcp/src/stdio.js", "--host", "localhost", "--port", "5917"]
     }
   }
 }
