@@ -1,13 +1,8 @@
 # Simlink MCP
 
-Simlink MCP is an unofficial, read-only [Model Context Protocol](https://modelcontextprotocol.io/) server. On request, it connects to the Simlink v2 Consumer interface on your simulator PC, reads supported MSFS and BeyondATC data, disconnects and returns the snapshot to your MCP client over stdio. The default is `localhost:5917`. You can specify the PC’s IP address at startup.
+Simlink MCP is an unofficial, read-only [Model Context Protocol](https://modelcontextprotocol.io/) server. On request, it connects to the Simlink v2 Consumer interface on your simulator PC, reads supported MSFS and BeyondATC data, disconnects and returns the snapshot to your MCP client over stdio. The default is `localhost:5917`. You can specify the PC’s IP address at startup. We have not confirmed whether Navigraph requires separate approval for this connection method.
 
-Simlink MCPは非公式・読取専用のMCPサーバーです。要求時だけシミュレーターを動かしているPCのSimlink v2 Consumerに接続し、MSFSやBeyondATCが提供する対応データを取得します。接続を閉じ、結果を標準入出力（stdio）でMCPクライアントに返します。既定は`localhost:5917`で、起動時にPCのIPアドレスを指定できます。
-
-> [!IMPORTANT]
-> Whether live connections require separate approval from Navigraph remains unconfirmed. If you are unsure whether you have permission, **run only the synthetic tests**.
->
-> 実接続にNavigraphの個別承認が必要かは未確認です。利用許可が不明な場合は**合成テストのみ**を実行してください。
+Simlink MCPは非公式・読取専用のMCPサーバーです。要求時だけシミュレーターを動かしているPCのSimlink v2 Consumerに接続し、MSFSやBeyondATCが提供する対応データを取得します。接続を閉じ、結果を標準入出力（stdio）でMCPクライアントに返します。既定は`localhost:5917`で、起動時にPCのIPアドレスを指定できます。この接続方法にNavigraphの個別承認が必要かは未確認です。
 
 ## Before connecting / 接続前に
 
@@ -21,9 +16,9 @@ Simlink MCPはSimBrief API、Navigraphのクラウドサービス、Charts、航
 
 ## Synthetic tests / 合成テスト
 
-Download the [v0.1.0 source](https://github.com/kemintas-com/simlink-mcp/archive/refs/tags/v0.1.0.zip) and extract it. With Node.js 22.16 or later and npm, run these commands in the source directory. The tests use a temporary Socket.IO server on localhost and never contact your simulator.
+Download the [v0.1.0 source](https://github.com/kemintas-com/simlink-mcp/archive/refs/tags/v0.1.0.zip) and extract it. With `Node.js 22.16` or later and npm, run these commands in the source directory. The tests use a temporary `Socket.IO` server on localhost and never contact your simulator.
 
-[v0.1.0のソース](https://github.com/kemintas-com/simlink-mcp/archive/refs/tags/v0.1.0.zip)を展開し、Node.js 22.16以上とnpmで以下を実行します。テストはlocalhostの一時Socket.IOサーバーだけを使用し、実機には接続しません。
+[v0.1.0のソース](https://github.com/kemintas-com/simlink-mcp/archive/refs/tags/v0.1.0.zip)を展開し、`Node.js 22.16`以上とnpmで以下を実行します。テストはlocalhostの一時`Socket.IO`サーバーだけを使用し、実機には接続しません。
 
 ```sh
 npm ci --ignore-scripts
@@ -32,9 +27,9 @@ npm run check
 
 ## Installation / インストール
 
-Download `simlink-mcp-0.1.0.tgz` from the [GitHub release](https://github.com/kemintas-com/simlink-mcp/releases/tag/v0.1.0) into an empty directory. Check its SHA-256 against the release notes, then run the following command there with Node.js 22.16 or later and npm. npm installs the runtime dependencies separately. Tests are in the source archive.
+Download `simlink-mcp-0.1.0.tgz` from the [GitHub release](https://github.com/kemintas-com/simlink-mcp/releases/tag/v0.1.0) into an empty directory. Check its SHA-256 against the release notes, then run the following command there with `Node.js 22.16` or later and npm. npm installs the runtime dependencies separately. Tests are in the source archive.
 
-[GitHubリリース](https://github.com/kemintas-com/simlink-mcp/releases/tag/v0.1.0)から空のディレクトリに`simlink-mcp-0.1.0.tgz`をダウンロードします。リリースノートのSHA-256と照合し、そのディレクトリでNode.js 22.16以上とnpmを使って以下を実行します。実行時の依存パッケージはnpmが別途取得します。テストはソースに含まれます。
+[GitHubリリース](https://github.com/kemintas-com/simlink-mcp/releases/tag/v0.1.0)から空のディレクトリに`simlink-mcp-0.1.0.tgz`をダウンロードします。リリースノートのSHA-256と照合し、そのディレクトリで`Node.js 22.16`以上とnpmを使って以下を実行します。実行時の依存パッケージはnpmが別途取得します。テストはソースに含まれます。
 
 ```sh
 npm install --ignore-scripts ./simlink-mcp-0.1.0.tgz
@@ -109,9 +104,9 @@ Ideas under consideration include opt-in local collection within those limits, t
 
 ## Embedding / 組み込み
 
-The package exports `tool`, `validInput(args)` and `readState(args, open, signal)`. Supply a factory that opens one fresh ws-compatible WebSocket to the Consumer's Engine.IO v4 endpoint with a 2 MiB payload limit. The caller manages the endpoint and access policy. The three modules below require no SDK, CLI or file access.
+The package exports `tool`, `validInput(args)` and `readState(args, open, signal)`. Supply a factory that opens one fresh ws-compatible WebSocket to the Consumer's `Engine.IO v4` endpoint with a 2 MiB payload limit. The caller manages the endpoint and access policy. The three modules below require no SDK, CLI or file access.
 
-上記の公開APIに、ConsumerのEngine.IO v4へ毎回新しいws互換接続を開く関数とAbortSignalを渡せます。フレーム上限は2 MiBに設定します。接続先と利用制御は呼び出し側で管理します。以下の3ファイルはSDK、CLI、ファイルアクセスに依存しません。
+上記の公開APIに、Consumerの`Engine.IO v4`へ毎回新しいws互換接続を開く関数とAbortSignalを渡せます。フレーム上限は2 MiBに設定します。接続先と利用制御は呼び出し側で管理します。以下の3ファイルはSDK、CLI、ファイルアクセスに依存しません。
 
 ```text
 src/core.js
