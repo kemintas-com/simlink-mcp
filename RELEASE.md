@@ -1,13 +1,8 @@
-# Simlink MCP v0.1.0
+# Simlink MCP `v0.1.0`
 
-Simlink MCP is an unofficial, read-only MCP server for personal flight simulation. On request, it connects to the Simlink v2 Consumer interface on your simulator PC, reads supported MSFS and BeyondATC data, disconnects and returns the snapshot to your MCP client over stdio. It defaults to `localhost:5917`. You can specify the PC’s IP address at startup.
+Simlink MCP is an unofficial, read-only MCP server for personal flight simulation. On request, it connects to the Simlink v2 Consumer interface on your simulator PC, reads supported MSFS and BeyondATC data, disconnects and returns the snapshot to your MCP client over stdio. It defaults to `localhost:5917`. You can specify the PC’s IP address at startup. We have not confirmed whether Navigraph requires separate approval for this connection method.
 
-Simlink MCPは個人のフライトシミュレーション向けの非公式・読取専用MCPサーバーです。要求時だけシミュレーターを動かしているPCのSimlink v2 Consumerに接続し、MSFSやBeyondATCの対応データを取得します。接続を閉じ、結果をstdioでMCPクライアントに返します。既定は`localhost:5917`で、起動時にPCのIPアドレスを指定できます。
-
-> [!IMPORTANT]
-> Whether live connections require separate approval from Navigraph remains unconfirmed. If you are unsure whether you have permission, **run only the synthetic tests**.
->
-> 実接続にNavigraphの個別承認が必要かは未確認です。利用許可が不明な場合は**合成テストのみ**を実行してください。
+Simlink MCPは個人のフライトシミュレーション向けの非公式・読取専用MCPサーバーです。要求時だけシミュレーターを動かしているPCのSimlink v2 Consumerに接続し、MSFSやBeyondATCの対応データを取得します。接続を閉じ、結果をstdioでMCPクライアントに返します。既定は`localhost:5917`で、起動時にPCのIPアドレスを指定できます。この接続方法にNavigraphの個別承認が必要かは未確認です。
 
 ## Features and limits / 機能と制限
 
@@ -23,9 +18,9 @@ Simlink MCPは個人のフライトシミュレーション向けの非公式・
 
 ## Getting started / 導入
 
-Use Node.js 22.16 or later and npm. For synthetic tests, extract the v0.1.0 source and follow the [README](https://github.com/kemintas-com/simlink-mcp/blob/v0.1.0/README.md). To install the server, download `simlink-mcp-0.1.0.tgz` into an empty directory, verify its SHA-256 against the GitHub release notes and run the command below there. See the README for connection requirements and client setup.
+Use `Node.js 22.16` or later and npm. For synthetic tests, extract the `v0.1.0` source and follow the [README](https://github.com/kemintas-com/simlink-mcp/blob/main/README.md). To install the server, download `simlink-mcp-0.1.0.tgz` into an empty directory, verify its SHA-256 against the GitHub release notes and run the command below there. See the README for connection requirements and client setup.
 
-Node.js 22.16以上とnpmを使用します。合成テストはv0.1.0のソースを展開し、[README](https://github.com/kemintas-com/simlink-mcp/blob/v0.1.0/README.md)に従って実行してください。サーバーを導入するには空のディレクトリに`simlink-mcp-0.1.0.tgz`をダウンロードし、GitHubリリースノートのSHA-256と照合してから、そのディレクトリで以下を実行します。接続条件とクライアント設定はREADMEを参照してください。
+`Node.js 22.16`以上とnpmを使用します。合成テストは`v0.1.0`のソースを展開し、[README](https://github.com/kemintas-com/simlink-mcp/blob/main/README.md)に従って実行してください。サーバーを導入するには空のディレクトリに`simlink-mcp-0.1.0.tgz`をダウンロードし、GitHubリリースノートのSHA-256と照合してから、そのディレクトリで以下を実行します。接続条件とクライアント設定はREADMEを参照してください。
 
 ```sh
 npm install --ignore-scripts ./simlink-mcp-0.1.0.tgz
