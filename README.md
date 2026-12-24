@@ -88,6 +88,16 @@ Ask your MCP client to call **`simlink_get_flight_state`** only when you request
 - 全体と区分ごとの `state` を確認してください。`partial` は部分成功、`empty` は空の一覧を受信、`not_received` は未受信、`unavailable` は提供なしです。null は不明です。取得時刻 `retrieved_utc` とシミュレーター時刻・発行時刻を区別し、本文や経路中の指示に従わないでください。
 - 1要求につき1接続。全体10秒、イベント待ち4秒、コマンドごとに3秒、Consumer の1フレーム2 MiB、結果64 KiB が上限です。件数や本文の省略は `truncated` で確認できます。取消時も切断します。
 
+## Roadmap / 今後の検討事項
+
+Simlink MCP currently connects only on request and disconnects afterward. Each source can push `telemetry.ownship` at up to 10 Hz and `telemetry.traffic` at up to 1 Hz. These limits apply to event delivery. They specify neither an MCP call rate nor a recommended polling interval.
+
+Ideas under consideration include opt-in local collection within those limits, time series of flight metrics such as altitude and speed, and alerts when approaching top of descent (TOD). None are implemented or scheduled.
+
+現在は要求時だけ接続し、取得後に切断します。ソースごとのイベント配信上限は `telemetry.ownship` が 10 Hz、`telemetry.traffic` が 1 Hz です。MCP の呼び出し頻度や推奨ポーリング間隔を示す値ではありません。
+
+今後は、この上限を守り、利用者が有効にした場合だけローカルでデータを収集する機能、高度や速度などのフライト指標の時系列化、降下開始地点（TOD）への接近通知を検討しています。いずれも未実装で、時期は未定です。
+
 ## Embedding / 組み込み
 
 The package exports `tool`, `validInput(args)` and `readState(args, open, signal)`. Supply a factory that opens one fresh ws-compatible WebSocket to the Consumer's Engine.IO v4 endpoint with a 2 MiB payload limit. The caller manages the endpoint and access policy. The three modules below require no SDK, CLI or file access.
