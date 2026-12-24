@@ -1,5 +1,10 @@
 # Simlink MCP
 
+> [!IMPORTANT]
+> **Source preview only. The formal release is on hold.** The terms for live connections are unconfirmed, including whether Navigraph approval is required. **Run only the synthetic tests** until you verify permission to connect to Simlink.
+>
+> **ソースコードのみ先行公開しています。正式リリースは保留中です。** Simlink への実接続に適用される利用条件や Navigraph の承認の要否は未確認です。接続の許可を確認するまでは、**合成テストのみ**を実行してください。
+
 Unofficial, read-only [Model Context Protocol](https://modelcontextprotocol.io/) server for the Simlink v2 Consumer interface. Use it for personal flight simulation only. Never use it for real navigation or safety decisions. No affiliation with or endorsement by Navigraph, Microsoft or BeyondATC.
 
 Simlink v2 Consumer 向けの非公式・読取専用 MCP サーバーです。個人のフライトシミュレーション専用です。実航法や安全判断に使用できません。Navigraph、Microsoft、BeyondATC との提携・公認はありません。
@@ -10,20 +15,22 @@ Use only a simulator and sources you are authorized to access. Check the terms f
 
 利用が許可されたシミュレーターとソースに限り、上記を含む各製品の条件を確認してください。許可が不明な場合は合成試験だけを利用してください。本ツールはサブスクリプションへのログイン、Charts API、航法データベース、Source SDK、クラウドサービスを使いません。MCP クライアントが模擬位置やコールサインを含む結果を外部モデルに送信・保存する場合があります。事前に設定を確認してください。
 
-## Setup / 導入
+## Synthetic tests / 合成テスト
 
-### English
+Use Node.js 22.16 or later and npm. From the source directory, install locked dependencies and run the tests below. Tests start a temporary Socket.IO server on localhost. They never contact your simulator.
 
-Use Node.js 22.16 or later and npm. From the source directory, install locked dependencies and run the offline simulator tests below. Tests start a temporary Socket.IO server on localhost. They never contact your simulator. To start the server, configure your MCP host to run Node with the absolute path to `src/stdio.js`. Replace the example path with yours. The process waits for MCP requests on standard input.
-
-### 日本語
-
-Node.js 22.16 以上と npm を使用します。ソースのディレクトリで以下を実行して依存を固定版で導入し、合成試験を行います。試験は localhost の一時 Socket.IO サーバーだけを使用し、実機には接続しません。設定例のパスを `src/stdio.js` の絶対パスに置き換え、MCP クライアントから Node を起動します。起動後は標準入力で MCP 要求を待ちます。
+Node.js 22.16 以上と npm を使用します。ソースのディレクトリで以下を実行して依存を固定版で導入し、合成テストを行います。テストは localhost の一時 Socket.IO サーバーだけを使用し、実機には接続しません。
 
 ```sh
 npm ci --ignore-scripts
 npm run check
 ```
+
+## MCP setup after permission is confirmed / 接続許可を確認した後の MCP 設定
+
+Only after verifying permission, configure your MCP client to run Node with the absolute path to `src/stdio.js`. Replace the example path with yours.
+
+接続許可を確認した後に限り、設定例のパスを `src/stdio.js` の絶対パスに置き換え、MCP クライアントから Node を起動してください。
 
 ```json
 {
@@ -34,14 +41,6 @@ npm run check
     }
   }
 }
-```
-
-Alternatively, install a verified release archive into a new directory and use the installed `simlink-mcp` executable as the command. Pass only the host and port flags in that case. The archive pins direct dependencies. Use the source lockfile for reproducible transitive dependencies.
-
-検証したリリースアーカイブを空のディレクトリに導入する場合、インストール先の `simlink-mcp` 実行ファイルをコマンドに指定し、引数はホスト・ポートだけにします。アーカイブは直接依存を固定します。間接依存まで再現する場合はソースのロックファイルを使用してください。
-
-```sh
-npm install --ignore-scripts ./simlink-mcp-0.1.0.tgz
 ```
 
 Defaults are `localhost` and port `5917`. Only the launcher can set `--host` (localhost or a numeric address) and `--port` (1–65535). Use a trusted local connection. WebSocket traffic is unencrypted. Never expose the endpoint to the Internet. If unreachable, check the port shown by Simlink. There is no scanning, redirect following or automatic reconnection.
