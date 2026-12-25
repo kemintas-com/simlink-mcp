@@ -31,9 +31,13 @@ npm run check
 
 ## Windows setup / Windowsでの導入
 
-Use a permanent user-owned local folder, Node.js and npm as above, Windows PowerShell and Windows Script Host. Place the verified `v0.2.0` archive there. For a source build, create it with `npm pack --ignore-scripts` in the source directory. Run the following in PowerShell from the installation folder. The first command only installs files and dependencies. The second completes setup. **For live only, append `--disable` to the second command before running it.** There are no install hooks.
+We tested the recorder with simulated data and a mock Startup entry. We have not verified setup, sign-in or removal on a Windows PC.
 
-上記のNode.jsとnpm、Windows PowerShell、Windows Script Hostを使用します。自分専用の移動しないローカルフォルダーに、検証済みの`v0.2.0`配布ファイルを置きます。ソースから作る場合はソース内で`npm pack --ignore-scripts`を実行します。導入先のPowerShellで1行目を実行して本体と依存を導入し、2行目でセットアップを完了します。**ライブ専用にする場合は実行前に2行目の末尾へ`--disable`を追加してください。** インストールフックはありません。
+Use a permanent user-owned local folder, Node.js and npm as above, Windows PowerShell and Windows Script Host. Download `simlink-mcp-0.2.0.tgz` from the [v0.2.0 release](https://github.com/kemintas-com/simlink-mcp/releases/tag/v0.2.0) into that folder and check its SHA-256 against the release notes. For a source build, create it with `npm pack --ignore-scripts` in the source directory. Run the following in PowerShell from the installation folder. The first command only installs files and dependencies. The second completes setup. **For live only, append `--disable` to the second command before running it.** There are no install hooks.
+
+合成データと模擬のスタートアップ登録でレコーダーを試験しました。Windows実機でのセットアップ、ログイン時の起動、登録解除は未確認です。
+
+上記のNode.jsとnpm、Windows PowerShell、Windows Script Hostを使用します。自分専用の移動しないローカルフォルダーに、[v0.2.0リリース](https://github.com/kemintas-com/simlink-mcp/releases/tag/v0.2.0)から`simlink-mcp-0.2.0.tgz`をダウンロードし、SHA-256をリリースノートと照合します。ソースから作る場合はソース内で`npm pack --ignore-scripts`を実行します。導入先のPowerShellで1行目を実行して本体と依存を導入し、2行目でセットアップを完了します。**ライブ専用にする場合は実行前に2行目の末尾へ`--disable`を追加してください。** インストールフックはありません。
 
 ```powershell
 npm install --ignore-scripts ./simlink-mcp-0.2.0.tgz
