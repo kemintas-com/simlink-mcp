@@ -10,11 +10,11 @@ Simlink MCPは個人のフライトシミュレーション向けの非公式・
 
 ## Before connecting / 接続前に
 
-Simlink MCP does not directly access the SimBrief API, Navigraph cloud services, Charts or navigation databases. It uses no subscription login or Source SDK. Your MCP client may store results or send them to an external model provider, including history, simulated positions and live callsigns. Check its settings. We have not confirmed whether Navigraph requires separate approval for live access, continuous connection or storage.
+Simlink MCP does not directly access the SimBrief API, Navigraph cloud services, Charts or navigation databases. It uses no subscription login or Source SDK. Your MCP client may store results or send them to an external model provider, including history, simulated positions and live callsigns. Check its settings.
 
 Use only authorized sources for personal flight simulation. Check the applicable [Navigraph](https://navigraph.com/legal/terms-of-service) and [BeyondATC](https://www.beyondatc.net/terms-and-conditions) terms. Never use this tool for real navigation or safety decisions. No affiliation with or endorsement by Navigraph, Microsoft or BeyondATC.
 
-Simlink MCPはSimBrief API、Navigraphのクラウドサービス、Charts、航法データベースに直接アクセスしません。サブスクリプションへのログインやSource SDKも使いません。MCPクライアントは履歴、模擬位置、ライブのコールサインを含む結果を保存したり、外部のモデル提供者に送信したりする場合があります。クライアントの設定を確認してください。ライブ照会・継続接続・保存にNavigraphの個別承認が必要かは未確認です。
+Simlink MCPはSimBrief API、Navigraphのクラウドサービス、Charts、航法データベースに直接アクセスしません。サブスクリプションへのログインやSource SDKも使いません。MCPクライアントは履歴、模擬位置、ライブのコールサインを含む結果を保存したり、外部のモデル提供者に送信したりする場合があります。クライアントの設定を確認してください。
 
 個人のフライトシミュレーション専用です。上記の各製品の利用条件を確認し、利用が許可されたシミュレーターとソースを使用してください。実航法や安全判断には使用できません。Navigraph、Microsoft、BeyondATCとの提携・公認はありません。
 
@@ -31,11 +31,11 @@ npm run check
 
 ## Windows setup / Windowsでの導入
 
-We tested the recorder with simulated data and a mock Startup entry. We have not verified setup, sign-in or removal on a Windows PC.
+We tested the recorder with simulated data and a mock Startup entry.
 
 Use a permanent user-owned local folder, Node.js and npm as above, Windows PowerShell and Windows Script Host. Download `simlink-mcp-0.2.0.tgz` from the [v0.2.0 release](https://github.com/kemintas-com/simlink-mcp/releases/tag/v0.2.0) into that folder and check its SHA-256 against the release notes. For a source build, create it with `npm pack --ignore-scripts` in the source directory. Run the following in PowerShell from the installation folder. The first command only installs files and dependencies. The second completes setup. **For live only, append `--disable` to the second command before running it.** There are no install hooks.
 
-合成データと模擬のスタートアップ登録でレコーダーを試験しました。Windows実機でのセットアップ、ログイン時の起動、登録解除は未確認です。
+合成データと模擬のスタートアップ登録でレコーダーを試験しました。
 
 上記のNode.jsとnpm、Windows PowerShell、Windows Script Hostを使用します。自分専用の移動しないローカルフォルダーに、[v0.2.0リリース](https://github.com/kemintas-com/simlink-mcp/releases/tag/v0.2.0)から`simlink-mcp-0.2.0.tgz`をダウンロードし、SHA-256をリリースノートと照合します。ソースから作る場合はソース内で`npm pack --ignore-scripts`を実行します。導入先のPowerShellで1行目を実行して本体と依存を導入し、2行目でセットアップを完了します。**ライブ専用にする場合は実行前に2行目の末尾へ`--disable`を追加してください。** インストールフックはありません。
 
