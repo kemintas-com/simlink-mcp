@@ -13,7 +13,7 @@ const all = ['status', 'position', 'speed', 'attitude', 'traffic', 'flightplans'
 
 async function launch(t, port) {
   const transport = new StdioClientTransport({
-    command: process.execPath, args: [bin, '--port', port], stderr: 'pipe'
+    command: process.execPath, args: [bin, '--host', 'localhost', '--port', port], stderr: 'pipe'
   });
   let diagnostics = '';
   transport.stderr.on('data', bytes => { diagnostics += bytes; });

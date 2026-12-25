@@ -25,7 +25,9 @@ export function channel(socket, consume, signal, deadlines) {
   const awaiting = new Map();
   const ready = Promise.withResolvers();
   const handshake = setTimeout(() => stop('timeout'), deadlines.command);
-  const overall = setTimeout(() => stop('timeout'), deadlines.total);
+  // A recorder session has no overall deadline. Detect a half-open connection
+  // even when the simulator is idle by watching Engine.IO frames (including pings).
+  const overall = setTimeout(() => stop('timeout'), deadlines.idle ?? deadlines.total);
   const cancel = () => stop('cancelled');
 
   function stop(reason) {
@@ -47,6 +49,7 @@ export function channel(socket, consume, signal, deadlines) {
   function read(frame, binary) {
     if (stopped) return;
     if (binary || frame.length > 2 ** 21) return stop(binary ? 'invalid' : 'too_large');
+    if (deadlines.idle) overall.refresh();
     const line = frame.toString();
     if (line === '1' || line === '41' + namespace || line.startsWith('44' + namespace)) {
       return stop('disconnected');

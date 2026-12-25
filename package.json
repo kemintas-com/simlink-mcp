@@ -1,6 +1,6 @@
 {
   "name": "simlink-mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Unofficial read-only MCP server for Simlink v2 flight simulation",
   "license": "MIT",
   "type": "module",
@@ -12,7 +12,8 @@
     "NOTICE.md"
   ],
   "bin": {
-    "simlink-mcp": "src/stdio.js"
+    "simlink-mcp": "src/stdio.js",
+    "simlink-recorder": "src/recorder.js"
   },
   "exports": "./src/core.js",
   "scripts": {
