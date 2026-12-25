@@ -203,3 +203,11 @@ test('invalid source flags, traffic shape and excessive counts fail closed', asy
     assert.equal(value.calls.length, 1);
   }
 });
+
+test('a live flight plan key named history remains opaque', async () => {
+  const result = await sample(both, {
+    before: ({ post }) => post(traffic, batc, [plane('history', 0)]),
+    reply: ({ ack }) => ack(ok({ history: { route: 'DCT' } }))
+  });
+  assert.equal(result.flightplans.items[0].route, 'DCT');
+});

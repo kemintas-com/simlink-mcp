@@ -1,27 +1,26 @@
-# Simlink MCP `v0.1.0`
+# Simlink MCP `v0.2.0`
 
-Simlink MCP is an unofficial, read-only MCP server for personal flight simulation. On request, it connects to the Simlink v2 Consumer interface on your simulator PC, reads supported MSFS and BeyondATC data, disconnects and returns the snapshot to your MCP client over stdio. It defaults to `localhost:5917`. You can specify the PC’s IP address at startup. We have not confirmed whether Navigraph requires separate approval for this connection method.
+## Changes / 変更点
 
-Simlink MCPは個人のフライトシミュレーション向けの非公式・読取専用MCPサーバーです。要求時だけシミュレーターを動かしているPCのSimlink v2 Consumerに接続し、MSFSやBeyondATCの対応データを取得します。接続を閉じ、結果をstdioでMCPクライアントに返します。既定は`localhost:5917`で、起動時にPCのIPアドレスを指定できます。この接続方法にNavigraphの個別承認が必要かは未確認です。
+Simlink MCP is an unofficial, read-only MCP server for personal flight simulation. The seven live sections and default snapshot remain available. Standard setup enables automatic recording. An independent recorder starts immediately and at Windows sign-in. It waits for Simlink v2 and records eligible MSFS ownship measurements every second, even with the AI client closed. No traffic, plans or ATIS are stored. The same MCP tool accepts a history-only request for up to 24 hours in at most 300 intervals. Missing values stay null. Recorded peaks cannot establish exact touchdown values.
 
-## Features and limits / 機能と制限
+Simlink MCPは個人のフライトシミュレーション向けの非公式・読取専用MCPサーバーです。ライブ7区分と既定のスナップショットを維持し、標準セットアップで自動記録を有効にします。独立レコーダーはその場とWindowsログイン時に起動します。AIを閉じていてもSimlink v2を待機し、有効なMSFS自機の値を1秒単位で記録します。周辺機、計画、ATISは保存しません。同じMCPツールで履歴だけを最長24時間、最大300区間で照会できます。欠測はnullで、接地瞬間の値は保証しません。
 
-- Request position, speed, attitude and status by default, or select any combination of these and nearby traffic, nearby flight plans and airport ATIS.
-- Get up to 20 aircraft and a single batch of up to five plans from the same source. Empty traffic and missing updates are distinct.
-- No background polling, aircraft controls or flight history storage. Simlink MCP does not directly access the SimBrief API, Navigraph cloud services, Charts or navigation databases. Your MCP client may store results or send them to an external model provider.
-- No vendor affiliation or endorsement. Never use for real navigation or safety decisions.
+## Installation and privacy / 導入とプライバシー
 
-- 既定では自機の位置・速度・姿勢と接続状態を取得します。周辺機、その飛行計画、空港のATISを加えた7区分から自由に組み合わせられます。
-- 周辺機は最大20機、計画は同じソースの最大5機を一括照会します。0機と未受信を区別します。
-- 定期収集、操縦、飛行履歴の保存は行いません。Simlink MCPはSimBrief API、Navigraphのクラウドサービス、Charts、航法データベースに直接アクセスしません。MCPクライアントは結果を保存したり、外部のモデル提供者に送信したりする場合があります。
-- 各社との提携・公認はありません。実航法や安全判断には使用できません。
+We tested the recorder with simulated data and a mock Startup entry. We have not verified setup, sign-in or removal on a Windows PC.
 
-## Getting started / 導入
+Use Node.js 22.16 or later with built-in SQLite and npm. Verify the archive before installing. The default database is `%LOCALAPPDATA%\Simlink MCP\history.sqlite` with 30 days of retention while running. **For live only, add `--disable` to the second command before first setup.** npm installation alone starts nothing. Repeat setup after updating. A disabled preference persists.
 
-Use `Node.js 22.16` or later and npm. For synthetic tests, extract the `v0.1.0` source and follow the [README](https://github.com/kemintas-com/simlink-mcp/blob/main/README.md). To install the server, download `simlink-mcp-0.1.0.tgz` into an empty directory, verify its SHA-256 against the GitHub release notes and run the command below there. See the README for connection requirements and client setup.
+合成データと模擬のスタートアップ登録でレコーダーを試験しました。Windows実機でのセットアップ、ログイン時の起動、登録解除は未確認です。
 
-`Node.js 22.16`以上とnpmを使用します。合成テストは`v0.1.0`のソースを展開し、[README](https://github.com/kemintas-com/simlink-mcp/blob/main/README.md)に従って実行してください。サーバーを導入するには空のディレクトリに`simlink-mcp-0.1.0.tgz`をダウンロードし、GitHubリリースノートのSHA-256と照合してから、そのディレクトリで以下を実行します。接続条件とクライアント設定はREADMEを参照してください。
+組み込みSQLiteを利用できるNode.js 22.16以上とnpmを使い、導入前に配布物を照合してください。既定の保存先は`%LOCALAPPDATA%\Simlink MCP\history.sqlite`、稼働中の保持期間は30日です。**ライブ専用にする場合は初回から2行目に`--disable`を追加してください。** npm導入だけでは起動しません。更新後もセットアップを再実行します。無効の選択は維持されます。
 
-```sh
-npm install --ignore-scripts ./simlink-mcp-0.1.0.tgz
+```powershell
+npm install --ignore-scripts ./simlink-mcp-0.2.0.tgz
+.\node_modules\.bin\simlink-recorder.cmd setup
 ```
+
+Use `simlink-recorder disable` to stop and unregister. Run `simlink-recorder uninstall` before npm removal. Both preserve history. See the [README](https://github.com/kemintas-com/simlink-mcp/blob/v0.2.0/README.md) for the local commands and separate history deletion. MCP clients may save or forward results to external models. Whether Navigraph requires separate approval for live access, continuous connection or storage is unconfirmed. Use only authorized sources. Never use for real navigation.
+
+停止と起動登録解除は`simlink-recorder disable`、npm削除の前には`simlink-recorder uninstall`を実行します。どちらも履歴を残します。実行方法と履歴の個別削除は[README](https://github.com/kemintas-com/simlink-mcp/blob/v0.2.0/README.md)を参照してください。MCPクライアントは結果を保存したり外部モデルに送ったりする場合があります。ライブ照会・継続接続・保存にNavigraphの個別承認が必要かは未確認です。利用が許可されたソースだけを使用してください。実航法には使用できません。
