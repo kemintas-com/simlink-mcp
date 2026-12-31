@@ -33,14 +33,18 @@ npm run check
 
 We tested the recorder with simulated data and a mock Startup entry.
 
-Use a permanent user-owned local folder, Node.js and npm as above, Windows PowerShell and Windows Script Host. Download `simlink-mcp-0.2.0.tgz` from the [v0.2.0 release](https://github.com/kemintas-com/simlink-mcp/releases/tag/v0.2.0) into that folder and check its SHA-256 against the release notes. For a source build, create it with `npm pack --ignore-scripts` in the source directory. Run the following in PowerShell from the installation folder. The first command only installs files and dependencies. The second completes setup. **For live only, append `--disable` to the second command before running it.** There are no install hooks.
+Use a permanent user-owned local folder, Node.js and npm as above, Windows PowerShell and Windows Script Host. Download `simlink-mcp-0.2.1.tgz` from the [v0.2.1 release](https://github.com/kemintas-com/simlink-mcp/releases/tag/v0.2.1) into that folder and check its SHA-256 against the release notes. For a source build, create it with `npm pack --ignore-scripts` in the source directory.
+
+Run the following in PowerShell from the installation folder. The first command only installs files and dependencies. The second completes setup. **For live only, append `--disable` to the second command before running it.** There are no install hooks.
 
 合成データと模擬のスタートアップ登録でレコーダーを試験しました。
 
-上記のNode.jsとnpm、Windows PowerShell、Windows Script Hostを使用します。自分専用の移動しないローカルフォルダーに、[v0.2.0リリース](https://github.com/kemintas-com/simlink-mcp/releases/tag/v0.2.0)から`simlink-mcp-0.2.0.tgz`をダウンロードし、SHA-256をリリースノートと照合します。ソースから作る場合はソース内で`npm pack --ignore-scripts`を実行します。導入先のPowerShellで1行目を実行して本体と依存を導入し、2行目でセットアップを完了します。**ライブ専用にする場合は実行前に2行目の末尾へ`--disable`を追加してください。** インストールフックはありません。
+上記のNode.jsとnpm、Windows PowerShell、Windows Script Hostを使用します。自分専用の移動しないローカルフォルダーに、[v0.2.1リリース](https://github.com/kemintas-com/simlink-mcp/releases/tag/v0.2.1)から`simlink-mcp-0.2.1.tgz`をダウンロードし、SHA-256をリリースノートと照合します。ソースから作る場合はソース内で`npm pack --ignore-scripts`を実行します。
+
+導入先のPowerShellで1行目を実行して本体と依存を導入し、2行目でセットアップを完了します。**ライブ専用にする場合は実行前に2行目の末尾へ`--disable`を追加してください。** インストールフックはありません。
 
 ```powershell
-npm install --ignore-scripts ./simlink-mcp-0.2.0.tgz
+npm install --ignore-scripts ./simlink-mcp-0.2.1.tgz
 .\node_modules\.bin\simlink-recorder.cmd setup
 ```
 
@@ -96,13 +100,23 @@ Ask your MCP client to call **`simlink_get_flight_state`** only when you request
 
 必要なときだけ **`simlink_get_flight_state`** を呼び出します。「シミュレーターの現在の高度と対地速度は？」のように依頼できます。周辺機の計画とATISには2番目の例の模擬空港コードを置き換えてください。ライブ要求で記録開始や操縦は行いません。
 
+### Ownship snapshot / 自機の基本状態
+
 ```json
 {}
 ```
 
+### Nearby traffic, plans and ATIS / 周辺機・計画・ATIS
+
 ```json
-{"sections":["traffic","flightplans","atis"],"limit":5,"icao":"ZZZZ"}
+{
+  "sections": ["traffic", "flightplans", "atis"],
+  "limit": 5,
+  "icao": "ZZZZ"
+}
 ```
+
+### Live sections / ライブ照会の区分
 
 | Section / 区分 | Result / 内容 |
 | --- | --- |
@@ -133,8 +147,16 @@ Use `history` alone with the same tool. No simulator connection, recorder contro
 同じツールに`history`だけを渡します。ローカルSQLiteを読取専用で開き、実機には接続しません。MCPから記録操作、設定変更、パス指定はできません。開始時刻はUTCまたはオフセット付き、長さは1～86400秒（既定1日）、項目は重複なしの1～6件です。例は5分間を1秒単位で照会します。
 
 ```json
-{"history":{"start":"2026-03-01T09:00:00+09:00","seconds":300,"fields":["agl_ft","gs_kt","vertical_min_fpm","load_max_g"]}}
+{
+  "history": {
+    "start": "2026-03-01T09:00:00+09:00",
+    "seconds": 300,
+    "fields": ["agl_ft", "gs_kt", "vertical_min_fpm", "load_max_g"]
+  }
+}
 ```
+
+### Interpreting the results / 結果の読み方
 
 Only a single enabled MSFS ownship source is eligible. Measurements require both pause and slew (including replay) to be false. No traffic, callsigns, plans, ATIS or raw frames are stored. Event limits of 10 Hz for ownship and 1 Hz for traffic apply per source, independently of MCP calls. One row represents a second of local receipt time. Gaps are never interpolated. Peaks reflect received samples and cannot establish the exact touchdown load or descent rate.
 
