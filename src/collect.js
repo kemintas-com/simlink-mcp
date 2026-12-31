@@ -24,9 +24,14 @@ function sample(data, ms) {
   return state;
 }
 
+// One buffer per connection. Group samples by local receipt second, independent
+// of simulator time, and accept data only from a single eligible MSFS source.
 export function observations(store, report, clock = Date.now) {
-  const active = new Set(), changed = new Set();
-  let ready = false, at, row;
+  const active = new Set(),
+    changed = new Set();
+  let ready = false,
+    at,
+    row;
   const pending = [];
   function flush() {
     if (row) store.add(at, row);
@@ -43,7 +48,10 @@ export function observations(store, report, clock = Date.now) {
     at = t;
     // Keep the last event, plus short peaks from the same uninterrupted valid interval.
     if (next.valid) {
-      for (const [key, unit] of [['load', 'g'], ['vertical', 'fpm']]) {
+      for (const [key, unit] of [
+        ['load', 'g'],
+        ['vertical', 'fpm'],
+      ]) {
         const value = next[key + '_' + unit];
         for (const op of ['min', 'max']) {
           const name = key + '_' + op + '_' + unit;
@@ -58,14 +66,25 @@ export function observations(store, report, clock = Date.now) {
   function update(source, added) {
     if (!msfs.has(source?.id)) return;
     const events = source.capabilities?.events;
-    if (added && (source.enabled === undefined || source.enabled === true) &&
-        (source.disabled === undefined || source.disabled === false) && Array.isArray(events) && events.includes(topic)) {
+    if (
+      added &&
+      (source.enabled === undefined || source.enabled === true) &&
+      (source.disabled === undefined || source.disabled === false) &&
+      Array.isArray(events) &&
+      events.includes(topic)
+    ) {
       active.add(source.id);
     } else active.delete(source.id);
   }
   function load(list) {
-    if (!Array.isArray(list) || list.length > 32 || list.some(s => typeof s?.id !== 'string') ||
-        new Set(list.map(s => s.id)).size !== list.length) throw Error('Bad source list');
+    if (
+      !Array.isArray(list) ||
+      list.length > 32 ||
+      list.some(s => typeof s?.id !== 'string') ||
+      new Set(list.map(s => s.id)).size !== list.length
+    )
+      throw Error('Bad source list');
+    // Source events can overtake the initial list. Do not undo newer changes.
     for (const source of list) if (!changed.has(source.id)) update(source, true);
     ready = true;
     for (const { id, next } of pending) {
@@ -99,12 +118,17 @@ export function observations(store, report, clock = Date.now) {
 
 async function session(open, buffer, signal) {
   const end = Promise.withResolvers();
-  const link = channel(open(), (name, value) => {
-    if (name === 'end') end.resolve();
-    else buffer.receive(name, value);
-  }, signal, { command: 3000, idle: 65000 });
+  const link = channel(
+    open(),
+    (name, value) => {
+      if (name === 'end') end.resolve();
+      else buffer.receive(name, value);
+    },
+    signal,
+    { command: 3000, idle: 65000 }
+  );
   try {
-    if (await link.ready !== 'ok') return;
+    if ((await link.ready) !== 'ok') return;
     const list = await link.request('sources.list');
     if (link.ended || list.state !== 'ok') return;
     buffer.load(list.value);
@@ -128,8 +152,11 @@ export async function collect(open, store, signal, report, retry = 5000) {
     while (!signal.aborted) {
       report('waiting');
       buffer = observations(store, report);
-      try { await session(open, buffer, signal); }
-      catch { /* Invalid listings and connection failures start a fresh session. */ }
+      try {
+        await session(open, buffer, signal);
+      } catch {
+        /* Invalid listings and connection failures start a fresh session. */
+      }
       buffer.flush();
       buffer = undefined;
       if (signal.aborted) break;

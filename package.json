@@ -1,6 +1,6 @@
 {
   "name": "simlink-mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Unofficial read-only MCP server for Simlink v2 flight simulation",
   "license": "MIT",
   "type": "module",
